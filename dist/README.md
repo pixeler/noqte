@@ -1,6 +1,6 @@
-# Pixeli Typeface (فونت دوزبانه پیکسلی)
+# Noqte Typeface (فونت دوزبانه نقطه)
 
-- **Font Name:** Pixeli
+- **Font Name:** Noqte
 - **Developer:** Mahdi Khodadadi
 - **Company:** Rooza
 - **Contact:** mahdidesign@gmail.com
@@ -8,19 +8,19 @@
 
 ## Included Files (`dist/`)
 - **3-Axis Variable Font (Desktop & Web):**
-  - `Pixeli-VF.ttf` (`wght` 100..900, `ROND` 0..100, `wdth` 75..115)
-  - `Pixeli-VF.woff2` (Compressed Webfont)
+  - `Noqte-VF.ttf` (`wght` 100..900, `ROND` 0..100, `wdth` 75..115)
+  - `Noqte-VF.woff2` (Compressed Webfont)
 - **Static Desktop & Web Weights:**
-  - `Pixeli-Light.otf` / `Pixeli-Light.woff2`
-  - `Pixeli-Regular.otf` / `Pixeli-Regular.woff2`
-  - `Pixeli-Medium.otf` / `Pixeli-Medium.woff2`
-  - `Pixeli-Bold.otf` / `Pixeli-Bold.woff2`
+  - `Noqte-Light.otf` / `Noqte-Light.woff2`
+  - `Noqte-Regular.otf` / `Noqte-Regular.woff2`
+  - `Noqte-Medium.otf` / `Noqte-Medium.woff2`
+  - `Noqte-Bold.otf` / `Noqte-Bold.woff2`
 
 ## Web Usage (`@font-face`)
 ```css
 @font-face {
-  font-family: 'Pixeli';
-  src: url('Pixeli-VF.woff2') format('woff2-variations');
+  font-family: 'Noqte';
+  src: url('Noqte-VF.woff2') format('woff2-variations');
   font-weight: 100 900;
   font-stretch: 75% 115%;
   font-style: normal;

@@ -1,16 +1,16 @@
-# Pixeli Typeface (فونت دوزبانه پیکسلی)
+# Noqte Typeface (فونت دوزبانه نقطه)
 
 A bilingual **Persian / Arabic + English dot-matrix & pixel variable typeface** designed by **Mahdi Khodadadi (Rooza)**, inspired by Nothing's dot-matrix aesthetic and engineered for crisp, authentic Persian/Arabic typography.
 
-فونت دوزبانه نقطه‌ای و پیکسلی **پیکسلی (Pixeli)** — طراحی‌شده توسط **مهدی خدادادی (شرکت روزا)** با الهام از تایپوگرافی نقطه‌ای ناتینگ و استانداردسازی‌شده بر اساس ریتم و اتصالات اصیل فارسی و عربی.
+فونت دوزبانه نقطه‌ای و پیکسلی **پیکسلی (Noqte)** — طراحی‌شده توسط **مهدی خدادادی (شرکت روزا)** با الهام از تایپوگرافی نقطه‌ای ناتینگ و استانداردسازی‌شده بر اساس ریتم و اتصالات اصیل فارسی و عربی.
 
-![Pixeli Persian & English Specimen](preview/rhythm_nuqta_proof.png)
+![Noqte Persian & English Specimen](preview/rhythm_nuqta_proof.png)
 
 ---
 
 ## Features / ویژگی‌ها
 
-- **3-Axis Variable Font (`Pixeli-VF.ttf` / `.woff2`):**
+- **3-Axis Variable Font (`Noqte-VF.ttf` / `.woff2`):**
   - `wght` (`100..900`): From **Thin** (`r=30`) to **Black** (`r=72`)
   - `ROND` (`0..100`): Smoothly morphs from **razor-sharp square pixels** (`0`) to **circular dots** (`100`)
   - `wdth` (`75..115`): From **Condensed** (`75%`) to **Expanded** (`115%`)
@@ -29,29 +29,29 @@ A bilingual **Persian / Arabic + English dot-matrix & pixel variable typeface** 
 ## Quick Start / استفاده سریع
 
 ### Desktop Installation
-Install `dist/Pixeli-VF.ttf` (recommended for variable axes) or the static `.otf` files in `dist/`:
-- `dist/Pixeli-Light.otf`
-- `dist/Pixeli-Regular.otf`
-- `dist/Pixeli-Medium.otf`
-- `dist/Pixeli-Bold.otf`
+Install `dist/Noqte-VF.ttf` (recommended for variable axes) or the static `.otf` files in `dist/`:
+- `dist/Noqte-Light.otf`
+- `dist/Noqte-Regular.otf`
+- `dist/Noqte-Medium.otf`
+- `dist/Noqte-Bold.otf`
 
 ### Web Usage (`@font-face`)
 ```css
 @font-face {
-  font-family: 'Pixeli';
-  src: url('dist/Pixeli-VF.woff2') format('woff2-variations');
+  font-family: 'Noqte';
+  src: url('dist/Noqte-VF.woff2') format('woff2-variations');
   font-weight: 100 900;
   font-stretch: 75% 115%;
   font-style: normal;
 }
 
-.pixeli-dots {
-  font-family: 'Pixeli', sans-serif;
+.noqte-dots {
+  font-family: 'Noqte', sans-serif;
   font-variation-settings: 'wght' 400, 'ROND' 100, 'wdth' 100;
 }
 
-.pixeli-bitmap {
-  font-family: 'Pixeli', sans-serif;
+.noqte-bitmap {
+  font-family: 'Noqte', sans-serif;
   font-variation-settings: 'wght' 700, 'ROND' 0, 'wdth' 100;
 }
 ```
@@ -69,7 +69,7 @@ pip install fonttools brotli pillow
 python src/build_persian_font.py
 ```
 
-This compiles all `.otf`, `.woff2`, `Pixeli-VF.ttf`, `Pixeli-VF.woff2`, `dist/test_font.html`, and `preview/rhythm_nuqta_proof.png`.
+This compiles all `.otf`, `.woff2`, `Noqte-VF.ttf`, `Noqte-VF.woff2`, `dist/test_font.html`, and `preview/rhythm_nuqta_proof.png`.
 
 ---
 

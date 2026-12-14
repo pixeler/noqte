@@ -1,4 +1,4 @@
-# Contributing to Pixeli Typeface
+# Contributing to Noqte Typeface
 
 We welcome improvements to glyph geometry, Arabic/Persian shaping, kerning, Harakat alignment, and build tooling!
 

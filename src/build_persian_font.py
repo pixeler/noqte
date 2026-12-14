@@ -1024,8 +1024,8 @@ def build_fea_from_manifest(manifest: Dict, glyph_names: set) -> str:
     return "\n".join(lines)
 
 
-def apply_pixeli_metadata_and_export_woff2(font: TTFont, out_path: str):
-    """Apply official Pixeli / Rooza / Mahdi Khodadadi non-commercial copyright metadata and export .woff2."""
+def apply_noqte_metadata_and_export_woff2(font: TTFont, out_path: str):
+    """Apply official Noqte / Rooza / Mahdi Khodadadi non-commercial copyright metadata and export .woff2."""
     nt = font["name"]
     meta = {
         0: "Copyright (c) 2026 Mahdi Khodadadi / Rooza (mahdidesign@gmail.com). All rights reserved. Personal and non-commercial use only; commercial use is prohibited.",
@@ -1153,7 +1153,7 @@ def compile_bilingual_otf(
     fea_code = build_fea_from_manifest(manifest, set(glyph_order))
     addOpenTypeFeaturesFromString(font, fea_code)
 
-    w2 = apply_pixeli_metadata_and_export_woff2(font, out_otf_path)
+    w2 = apply_noqte_metadata_and_export_woff2(font, out_otf_path)
     print(f"Compiled: {out_otf_path} + {os.path.basename(w2)} ({len(glyph_order)} glyphs, w={weight_class}, r={dot_radius}, GSUB={'GSUB' in font}, GPOS={'GPOS' in font})")
 
 
@@ -1339,7 +1339,7 @@ def build_variable_ttf(
         ))
 
     vf, _, _ = build_varfont(ds)
-    w2 = apply_pixeli_metadata_and_export_woff2(vf, out_vf_path)
+    w2 = apply_noqte_metadata_and_export_woff2(vf, out_vf_path)
     print(f"Compiled 3-Axis Variable Font: {out_vf_path} + {os.path.basename(w2)} ({len(glyph_order)} glyphs, wght=100..900, ROND=0..100, wdth=75..115, GSUB={'GSUB' in vf}, GPOS={'GPOS' in vf}, HVAR={'HVAR' in vf})")
 
 
@@ -1357,10 +1357,10 @@ def write_self_contained_test_html(vf_ttf_path: str, out_html_path: str, glyphs:
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Pixeli (پیکسلی) — Bilingual Persian &amp; English Variable Dot-Matrix Typeface</title>
+<title>Noqte (نقطه) — Bilingual Persian &amp; English Variable Dot-Matrix Typeface</title>
 <style>
   @font-face {{
-    font-family: 'PixeliVF';
+    font-family: 'NoqteVF';
     src: url('data:font/ttf;base64,{b_vf}') format('truetype-variations'),
          url('data:font/ttf;base64,{b_vf}') format('truetype');
     font-weight: 100 900;
@@ -1410,7 +1410,7 @@ def write_self_contained_test_html(vf_ttf_path: str, out_html_path: str, glyphs:
     display: flex; justify-content: space-between; align-items: center;
   }}
   .ndot {{
-    font-family: 'PixeliVF', sans-serif;
+    font-family: 'NoqteVF', sans-serif;
     font-kerning: normal;
     font-feature-settings: "kern" 1;
   }}
@@ -1653,10 +1653,10 @@ def write_self_contained_test_html(vf_ttf_path: str, out_html_path: str, glyphs:
         <div style="border-top:1px solid var(--border); padding-top:14px;">
           <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">پریست‌های سریع:</div>
           <div class="vf-presets">
-            <button class="vf-chip" onclick="applyPreset(400, 100, 100)">Pixeli Dot</button>
+            <button class="vf-chip" onclick="applyPreset(400, 100, 100)">Noqte Dot</button>
             <button class="vf-chip" onclick="applyPreset(150, 100, 82)">Thin Condensed</button>
-            <button class="vf-chip" onclick="applyPreset(700, 100, 100)">Pixeli Bold</button>
-            <button class="vf-chip" onclick="applyPreset(500, 0, 100)">Pixeli Pixel ⬛</button>
+            <button class="vf-chip" onclick="applyPreset(700, 100, 100)">Noqte Bold</button>
+            <button class="vf-chip" onclick="applyPreset(500, 0, 100)">Noqte Pixel ⬛</button>
             <button class="vf-chip" onclick="applyPreset(900, 0, 96)">Bitmap Solid 🧱</button>
             <button class="vf-chip" onclick="applyPreset(700, 45, 92)">Squircle</button>
             <button class="vf-chip" onclick="applyPreset(900, 0, 112)">Heavy Wide</button>
@@ -1677,8 +1677,8 @@ def write_self_contained_test_html(vf_ttf_path: str, out_html_path: str, glyphs:
             <button class="vf-chip" onclick="setAlign('left')">چپ</button>
           </span>
         </div>
-        <textarea class="vf-preview ndot font-target" id="editor">فونت پیکسلی — طراحی ساده برای آینده
-PIXELI TYPEFACE // فونت دوزبانه فارسی و انگلیسی
+        <textarea class="vf-preview ndot font-target" id="editor">فونت نقطه — طراحی ساده برای آینده
+NOQTE TYPEFACE // فونت دوزبانه فارسی و انگلیسی
 ۸٬۴۲۰ قدم • ۱۵° • ۸۷٪ • تهران • هادی</textarea>
       </div>
     </div>
@@ -1720,11 +1720,11 @@ PIXELI TYPEFACE // فونت دوزبانه فارسی و انگلیسی
   <!-- 3. DARK BILLBOARD MOCKUP -->
   <div class="billboard-dark">
     <div class="billboard-grid"></div>
-    <div class="label" style="color:#888896;"><span>03 // URBAN BILLBOARD MOCKUP (NOQTE BOLD 700 + LIGHT 300)</span><span>PIXELI TYPEFACE</span></div>
-    <div class="billboard-title ndot"><span class="dot-red">.</span> فونت پیکسلی — طراحی ساده برای آینده</div>
+    <div class="label" style="color:#888896;"><span>03 // URBAN BILLBOARD MOCKUP (NOQTE BOLD 700 + LIGHT 300)</span><span>NOQTE TYPEFACE</span></div>
+    <div class="billboard-title ndot"><span class="dot-red">.</span> فونت نقطه — طراحی ساده برای آینده</div>
     <div class="billboard-sub ndot">تایپوگرافی نقطه‌ای دوزبانه فارسی و انگلیسی — خانواده فونت وریبل نقطه</div>
     <div class="billboard-bar ndot">
-      <span style="font-weight:500;">PIXELI VARIABLE FONT // قلم دوزبانه نقطه</span>
+      <span style="font-weight:500;">NOQTE VARIABLE FONT // قلم دوزبانه نقطه</span>
       <span style="font-weight:400; color:#d71921;">۱۲۰ هرتز • باتری ۵۰۰۰ میلی‌آمپر • ۵G</span>
     </div>
   </div>
@@ -1735,13 +1735,13 @@ PIXELI TYPEFACE // فونت دوزبانه فارسی و انگلیسی
       <div class="poster-badge"><span style="width:8px;height:8px;border-radius:50%;background:#d71921;"></span> 04 // NOQTE EDITORIAL POSTER &amp; PACKAGING</div>
       <div class="ndot" style="font-size:62px; font-weight:700; line-height:1.5;">شفافیت در طراحی</div>
       <div class="ndot" style="font-size:30px; font-weight:400; color:#44444e; margin-top:10px; line-height:1.8;">
-        قلم نقطه‌ای دوزبانه «پیکسلی» (Pixeli) برای پوستر، بسته‌بندی، بیلبورد و رابط کاربری مدرن.
+        قلم نقطه‌ای دوزبانه «نقطه» (Noqte) برای پوستر، بسته‌بندی، بیلبورد و رابط کاربری مدرن.
       </div>
     </div>
     <div style="border-right:1px solid #d0d0c8; padding-right:28px;">
       <div class="ndot" style="font-size:78px; font-weight:700; line-height:1.2; direction:ltr; text-align:right;">۰۳:۱۴</div>
       <div class="ndot" style="font-size:26px; font-weight:500; margin-top:12px;">تهران • نمایشگاه طراحی ۱۴۰۵</div>
-      <div class="ndot" style="font-size:22px; font-weight:300; color:#666; margin-top:6px;">PIXELI EDITION // نسخه ویژه فارسی</div>
+      <div class="ndot" style="font-size:22px; font-weight:300; color:#666; margin-top:6px;">NOQTE EDITION // نسخه ویژه فارسی</div>
     </div>
   </div>
 
@@ -1804,7 +1804,7 @@ PIXELI TYPEFACE // فونت دوزبانه فارسی و انگلیسی
       <div style="margin-bottom:14px;">دوزبانه • زیبا • زبان • ریاضی • زرد • قوچ • گنجشک • ثمر • سلام • روز بخیر • طراحی • برای • آینده • آفتابی • فیروزه‌ای</div>
       <div style="margin-bottom:14px;">گنجشک زرد و قوچ سیاه در باغ پسته، کنار حوض فیروزه‌ای چرخیدند و ثمر شیرین صبحگاهی را با لذت چشیدند؟!</div>
       <div style="margin-bottom:14px; font-size:36px;">ببب پپپ تتت ثثث ججج چچچ ححح خخخ سسس ششش صصص ضضض ططط ظظظ ععع غغغ ففف ققق ککک گگگ للل ممم ننن ههه ییی</div>
-      <div style="font-size:36px;">0123456789 — ۰۱۲۳۴۵۶۷۸۹  |  Pixeli Typeface — فونت پیکسلی‌ای دوزبانه «پیکسلی»</div>
+      <div style="font-size:36px;">0123456789 — ۰۱۲۳۴۵۶۷۸۹  |  Noqte Typeface — فونت نقطه‌ای دوزبانه «نقطه»</div>
     </div>
   </div>
 
@@ -1825,7 +1825,7 @@ PIXELI TYPEFACE // فونت دوزبانه فارسی و انگلیسی
       تایپوگرافی نقطه‌ای؛ پیوند هندسه دیجیتال و خط فارسی
     </div>
     <div class="ndot font-target" style="font-size:28px; line-height:2.05; color:var(--muted); margin-bottom:24px;">
-      «پیکسلی» (Pixeli) یک خانواده فونت وریبل دوزبانه فارسی و انگلیسی است که با الهام از نمایشگرهای ماتریس نقطه‌ای طراحی شده است. در این قلم، فاصله حروف بر اساس استانداردهای تایپوگرافی فارسی تنظیم شده و با دو محور ضخامت (Weight) و گردی نقطه (Roundness) از پیکسل‌های تیز تا دایره‌های نرم قابل تنظیم است.
+      «نقطه» (Noqte) یک خانواده فونت وریبل دوزبانه فارسی و انگلیسی است که با الهام از نمایشگرهای ماتریس نقطه‌ای طراحی شده است. در این قلم، فاصله حروف بر اساس استانداردهای تایپوگرافی فارسی تنظیم شده و با دو محور ضخامت (Weight) و گردی نقطه (Roundness) از پیکسل‌های تیز تا دایره‌های نرم قابل تنظیم است.
     </div>
     <div style="border-right:3px solid var(--accent); padding-right:20px; margin-bottom:24px;">
       <div class="ndot font-target" style="font-size:34px; line-height:1.9;">
@@ -1864,9 +1864,9 @@ PIXELI TYPEFACE // فونت دوزبانه فارسی و انگلیسی
 
     <div class="gadget ndot font-target">
       <div style="font-size:22px; color:var(--muted);">تست سایزهای ریز و درشت</div>
-      <div style="font-size:18px; line-height:1.9;">۱۸px — فونت پیکسلی برای خوانایی در متون کوتاه و برچسب‌ها</div>
+      <div style="font-size:18px; line-height:1.9;">۱۸px — فونت نقطه برای خوانایی در متون کوتاه و برچسب‌ها</div>
       <div style="font-size:24px; line-height:1.9;">۲۴px — طراحی ساده برای آینده • ۰۱۲۳۴۵۶۷۸۹</div>
-      <div style="font-size:34px; line-height:1.7;">۳۴px — قلم دوزبانه Pixeli</div>
+      <div style="font-size:34px; line-height:1.7;">۳۴px — قلم دوزبانه Noqte</div>
     </div>
   </div>
 
@@ -1895,14 +1895,14 @@ PIXELI TYPEFACE // فونت دوزبانه فارسی و انگلیسی
 
   <!-- 10. AIRPORT FIDS FLIGHT INFORMATION DISPLAY BOARD -->
   <div class="card" id="flightBoardSec">
-    <div class="label"><span>10 // AIRPORT FLIGHT INFORMATION DISPLAY BOARD (FIDS)</span><span>تابلوی اطلاعات پرواز فرودگاه با فونت «پیکسلی» (دوزبانه)</span></div>
+    <div class="label"><span>10 // AIRPORT FLIGHT INFORMATION DISPLAY BOARD (FIDS)</span><span>تابلوی اطلاعات پرواز فرودگاه با فونت «نقطه» (دوزبانه)</span></div>
     <div class="fids-board ndot font-target">
       <div class="fids-top">
         <div class="fids-badge">
           <div class="fids-icon">✈</div>
           <div>
             <div style="font-size:34px; font-weight:700; color:#f2c029;">پروازهای خروجی و ورودی</div>
-            <div style="font-size:20px; color:#9da2b0; direction:ltr; text-align:right;">DEPARTURES &amp; ARRIVALS // PIXELI FIDS</div>
+            <div style="font-size:20px; color:#9da2b0; direction:ltr; text-align:right;">DEPARTURES &amp; ARRIVALS // NOQTE FIDS</div>
           </div>
         </div>
         <div style="text-align:left;">
@@ -2401,7 +2401,7 @@ def render_rhythm_and_nuqta_proof(otf_path: str, out_png: str):
         ("ببب  پپپ  تتت  ثثث  ججج  چچچ  ححح  خخخ  سسس  ششش", 0.105 * S),
         ("صصص  ضضض  ططط  ظظظ  ععع  غغغ  ففف  ققق  ککک  گگگ", 0.105 * S),
         ("للل  ممم  ننن  ههه  ییی  با  بد  بر  بز  بژ  بو  بلا  تهران", 0.105 * S),
-        ("PIXELI TYPEFACE — فونت پیکسلی   |   ۰۱۲۳۴۵۶۷۸۹  •  ۱۵°  •  ۸۷٪", 0.112 * S),
+        ("NOQTE TYPEFACE — فونت نقطه   |   ۰۱۲۳۴۵۶۷۸۹  •  ۱۵°  •  ۸۷٪", 0.112 * S),
         ("گنجشک زرد و قوچ سیاه در باغ پسته، کنار حوض فیروزه‌ای", 0.105 * S),
     ]
     yc = y3 + 148 * S
@@ -2416,10 +2416,10 @@ def render_rhythm_and_nuqta_proof(otf_path: str, out_png: str):
 
 
 def write_license_and_readme(dist_dir: str):
-    lic = """Pixeli Typeface — Non-Commercial License
+    lic = """Noqte Typeface — Non-Commercial License
 ========================================
 
-Font Name: Pixeli
+Font Name: Noqte
 Designer / Developer: Mahdi Khodadadi
 Company / Foundry: Rooza
 Contact Email: mahdidesign@gmail.com
@@ -2436,9 +2436,9 @@ TERMS OF USE:
 For commercial licensing inquiries, please contact:
 Mahdi Khodadadi — mahdidesign@gmail.com
 """
-    readme = """# Pixeli Typeface (فونت دوزبانه پیکسلی)
+    readme = """# Noqte Typeface (فونت دوزبانه نقطه)
 
-- **Font Name:** Pixeli
+- **Font Name:** Noqte
 - **Developer:** Mahdi Khodadadi
 - **Company:** Rooza
 - **Contact:** mahdidesign@gmail.com
@@ -2446,19 +2446,19 @@ Mahdi Khodadadi — mahdidesign@gmail.com
 
 ## Included Files (`dist/`)
 - **3-Axis Variable Font (Desktop & Web):**
-  - `Pixeli-VF.ttf` (`wght` 100..900, `ROND` 0..100, `wdth` 75..115)
-  - `Pixeli-VF.woff2` (Compressed Webfont)
+  - `Noqte-VF.ttf` (`wght` 100..900, `ROND` 0..100, `wdth` 75..115)
+  - `Noqte-VF.woff2` (Compressed Webfont)
 - **Static Desktop & Web Weights:**
-  - `Pixeli-Light.otf` / `Pixeli-Light.woff2`
-  - `Pixeli-Regular.otf` / `Pixeli-Regular.woff2`
-  - `Pixeli-Medium.otf` / `Pixeli-Medium.woff2`
-  - `Pixeli-Bold.otf` / `Pixeli-Bold.woff2`
+  - `Noqte-Light.otf` / `Noqte-Light.woff2`
+  - `Noqte-Regular.otf` / `Noqte-Regular.woff2`
+  - `Noqte-Medium.otf` / `Noqte-Medium.woff2`
+  - `Noqte-Bold.otf` / `Noqte-Bold.woff2`
 
 ## Web Usage (`@font-face`)
 ```css
 @font-face {
-  font-family: 'Pixeli';
-  src: url('Pixeli-VF.woff2') format('woff2-variations');
+  font-family: 'Noqte';
+  src: url('Noqte-VF.woff2') format('woff2-variations');
   font-weight: 100 900;
   font-stretch: 75% 115%;
   font-style: normal;
@@ -2475,16 +2475,16 @@ Mahdi Khodadadi — mahdidesign@gmail.com
 if __name__ == "__main__":
     glyphs, cmap_add, manifest = build_all_glyphs_from_complete_manifest()
     print(f"Loaded & standardized {len(glyphs)} Persian glyphs and {len(cmap_add)} Unicode mappings.")
-    out_light = os.path.join(DIST_DIR, "Pixeli-Light.otf")
-    out_reg = os.path.join(DIST_DIR, "Pixeli-Regular.otf")
-    out_med = os.path.join(DIST_DIR, "Pixeli-Medium.otf")
-    out_bold = os.path.join(DIST_DIR, "Pixeli-Bold.otf")
-    out_vf = os.path.join(DIST_DIR, "Pixeli-VF.ttf")
-    compile_bilingual_otf(NDOT55_SRC, out_light, "Pixeli", glyphs, cmap_add, manifest, dot_radius=37.0, style_name="Light", weight_class=300, scale_latin_dots=True)
-    compile_bilingual_otf(NDOT55_SRC, out_reg, "Pixeli", glyphs, cmap_add, manifest, dot_radius=49.0, style_name="Regular", weight_class=400, scale_latin_dots=False)
-    compile_bilingual_otf(NDOT57_SRC, out_med, "Pixeli", glyphs, cmap_add, manifest, dot_radius=53.0, style_name="Medium", weight_class=500, scale_latin_dots=False)
-    compile_bilingual_otf(NDOT57_SRC, out_bold, "Pixeli", glyphs, cmap_add, manifest, dot_radius=59.0, style_name="Bold", weight_class=700, scale_latin_dots=True)
-    build_variable_ttf(NDOT55_SRC, out_vf, "Pixeli", glyphs, cmap_add, manifest)
+    out_light = os.path.join(DIST_DIR, "Noqte-Light.otf")
+    out_reg = os.path.join(DIST_DIR, "Noqte-Regular.otf")
+    out_med = os.path.join(DIST_DIR, "Noqte-Medium.otf")
+    out_bold = os.path.join(DIST_DIR, "Noqte-Bold.otf")
+    out_vf = os.path.join(DIST_DIR, "Noqte-VF.ttf")
+    compile_bilingual_otf(NDOT55_SRC, out_light, "Noqte", glyphs, cmap_add, manifest, dot_radius=37.0, style_name="Light", weight_class=300, scale_latin_dots=True)
+    compile_bilingual_otf(NDOT55_SRC, out_reg, "Noqte", glyphs, cmap_add, manifest, dot_radius=49.0, style_name="Regular", weight_class=400, scale_latin_dots=False)
+    compile_bilingual_otf(NDOT57_SRC, out_med, "Noqte", glyphs, cmap_add, manifest, dot_radius=53.0, style_name="Medium", weight_class=500, scale_latin_dots=False)
+    compile_bilingual_otf(NDOT57_SRC, out_bold, "Noqte", glyphs, cmap_add, manifest, dot_radius=59.0, style_name="Bold", weight_class=700, scale_latin_dots=True)
+    build_variable_ttf(NDOT55_SRC, out_vf, "Noqte", glyphs, cmap_add, manifest)
     write_self_contained_test_html(out_vf, os.path.join(DIST_DIR, "test_font.html"), glyphs)
     write_license_and_readme(DIST_DIR)
     render_rhythm_and_nuqta_proof(out_reg, os.path.join(PREVIEW_DIR, "rhythm_nuqta_proof.png"))
