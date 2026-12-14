@@ -2,7 +2,9 @@
 
 A bilingual **Persian / Arabic + English dot-matrix & pixel variable typeface** designed by **Mahdi Khodadadi (Rooza)**, inspired by Nothing's dot-matrix aesthetic and engineered for crisp, authentic Persian/Arabic typography.
 
-فونت دوزبانه نقطه‌ای و پیکسلی **پیکسلی (Noqte)** — طراحی‌شده توسط **مهدی خدادادی (شرکت روزا)** با الهام از تایپوگرافی نقطه‌ای ناتینگ و استانداردسازی‌شده بر اساس ریتم و اتصالات اصیل فارسی و عربی.
+فونت دوزبانه نقطه‌ای و پیکسلی **نقطه (Noqte)** — طراحی‌شده توسط **مهدی خدادادی (شرکت روزا)** با الهام از تایپوگرافی نقطه‌ای ناتینگ و استانداردسازی‌شده بر اساس ریتم و اتصالات اصیل فارسی و عربی.
+
+🌐 **Live Interactive Tester & Variable Font Demo / تست زنده فونت:** https://pixeler.github.io/noqte/
 
 ![Noqte Persian & English Specimen](preview/rhythm_nuqta_proof.png)
 
