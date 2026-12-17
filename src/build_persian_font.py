@@ -2562,6 +2562,17 @@ Mahdi Khodadadi — mahdidesign@gmail.com
 if __name__ == "__main__":
     glyphs, cmap_add, manifest = build_all_glyphs_from_complete_manifest()
     glyphs_v2 = build_persian_glyphs_v2(glyphs)
+    # Sync selected v2-harmonized glyphs back into v1 per user request:
+    # 1) Initial ح family (ج، ح، خ، چ)  2) Medial ب/پ/ی family (ب، پ، ت، ث، ن، ی، ئ)  3) Initial & medial ه
+    v1_sync_from_v2 = (
+        "uni062C.init", "uni062D.init", "uni062E.init", "uni0686.init",
+        "uni0628.medi", "uni067E.medi", "uni062A.medi", "uni062B.medi",
+        "uni0646.medi", "uni06CC.medi", "uni0626.medi",
+        "uni0647.init", "uni0647.medi",
+    )
+    for gn in v1_sync_from_v2:
+        if gn in glyphs_v2:
+            glyphs[gn] = glyphs_v2[gn]
     print(f"Loaded & standardized {len(glyphs)} Persian glyphs (v1 & v2) and {len(cmap_add)} Unicode mappings.")
     out_light = os.path.join(DIST_DIR, "Noqte-Light.otf")
     out_reg = os.path.join(DIST_DIR, "Noqte-Regular.otf")
