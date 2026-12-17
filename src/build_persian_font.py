@@ -653,18 +653,18 @@ def build_all_glyphs_from_complete_manifest() -> Tuple[Dict[str, Tuple[int, List
     reh_body_fina = [(181.8, 194.1), (181.8, 50.0), (320.2, 50.0), (181.8, -94.0), (90.0, -190.0), (-26.0, -225.0)]
     # Custom Tah / Zah (ط / ظ) all 4 forms: 1 full baseline dot left of stem, straight vertical stem (top y=650),
     # and clean rounded loop!
-    tah_isol_body = [
-        (90.2, 50.0), (230.1, 50.0), (369.9, 50.0), (509.8, 50.0), (649.6, 50.0),
-        (230.1, 200.0), (230.1, 350.0), (230.1, 500.0), (230.1, 650.0),
-        (354.0, 285.0), (478.0, 360.0), (618.0, 360.0), (748.0, 285.0), (748.0, 160.0),
-    ]
     tah_init_body = [
-        (69.2, 50.0), (208.4, 50.0), (348.8, 50.0), (489.2, 50.0), (629.6, 50.0),
-        (208.4, 200.0), (208.4, 350.0), (208.4, 500.0), (208.4, 650.0),
-        (349.2, 290.0), (466.0, 358.8), (605.1, 360.9), (735.4, 285.5), (735.4, 159.2),
+        (69.2, 50.0), (200.0, 50.0), (350.0, 50.0), (500.0, 50.0), (650.0, 50.0),
+        (200.0, 200.0), (200.0, 350.0), (200.0, 500.0), (200.0, 650.0),
+        (350.0, 270.0), (480.0, 360.0), (610.0, 360.0), (750.0, 300.0), (750.0, 150.0),
     ]
-    tah_medi_body = tah_init_body + [(769.0, 50.0)]
-    tah_fina_body = tah_isol_body + [(788.0, 50.0)]
+    tah_medi_body = tah_init_body + [(850.0, 50.0)]
+    tah_isol_body = [
+        (100.0, 50.0), (240.0, 50.0), (390.0, 50.0), (540.0, 50.0), (680.0, 50.0),
+        (240.0, 200.0), (240.0, 350.0), (240.0, 500.0), (240.0, 650.0),
+        (390.0, 270.0), (520.0, 360.0), (650.0, 360.0), (780.0, 300.0), (780.0, 150.0),
+    ]
+    tah_fina_body = tah_isol_body + [(870.0, 50.0)]
 
     # Custom initial Jeem/Cheh/Hah/Kheh (جـ / چـ / حـ / خـ, adv=782)
     hah_init_body = [(520.0, 310.0), (250.0, 300.0), (50.0, 50.0), (390.0, 340.0), (180.0, 50.0), (320.0, 50.0), (580.0, 130.0), (650.0, 250.0), (460.0, 50.0)]
@@ -676,8 +676,8 @@ def build_all_glyphs_from_complete_manifest() -> Tuple[Dict[str, Tuple[int, List
     ]
     # Custom medial Kaf/Gaf (ـکـ / ـگـ, adv=539)
     kaf_medi_body = [
-        (469.5, 50.0), (222.7, 546.0), (69.2, 50.0), (350.0, 620.0),
-        (191.0, 340.4), (100.0, 460.0), (280.0, 230.0), (207.8, 50.0), (343.3, 105.4),
+        (490.0, 50.0), (220.0, 510.0), (69.2, 50.0), (310.0, 600.0),
+        (240.0, 310.0), (140.0, 400.0), (340.0, 200.0), (200.0, 50.0), (350.0, 50.0),
     ]
     # Custom final Ayn/Ghayn (ـع / ـغ, adv=697)
     ayn_fina_body = [
@@ -700,14 +700,14 @@ def build_all_glyphs_from_complete_manifest() -> Tuple[Dict[str, Tuple[int, List
     ]
 
     font_overrides = {
-        "uni0637": (868, tah_isol_body),
+        "uni0637": (880, tah_isol_body),
         "uni0637.init": (838, tah_init_body),
-        "uni0637.medi": (838, tah_medi_body),
-        "uni0637.fina": (857, tah_fina_body),
-        "uni0638": (868, tah_isol_body + [(540.0, 610.0)]),
-        "uni0638.init": (838, tah_init_body + [(530.0, 610.0)]),
-        "uni0638.medi": (838, tah_medi_body + [(530.0, 610.0)]),
-        "uni0638.fina": (857, tah_fina_body + [(540.0, 610.0)]),
+        "uni0637.medi": (919, tah_medi_body),
+        "uni0637.fina": (939, tah_fina_body),
+        "uni0638": (880, tah_isol_body + [(580.0, 600.0)]),
+        "uni0638.init": (838, tah_init_body + [(550.0, 600.0)]),
+        "uni0638.medi": (919, tah_medi_body + [(550.0, 600.0)]),
+        "uni0638.fina": (939, tah_fina_body + [(580.0, 600.0)]),
         "uni062C": (670, hah_iso_body + [(420.0, -50.0)]),
         "uni0686": (670, hah_iso_body + [(350.0, -10.0), (480.0, 30.0), (440.0, -110.0)]),
         "uni062D": (670, hah_iso_body),
@@ -733,7 +733,23 @@ def build_all_glyphs_from_complete_manifest() -> Tuple[Dict[str, Tuple[int, List
         "uni0641": (906, [(677.2, 50.0), (750.0, 450.0), (620.0, 450.0), (820.0, 190.0), (387.9, 50.0), (102.9, 172.7), (102.9, 311.4), (810.0, 320.0), (670.0, 700.0), (242.6, 50.0), (541.2, 50.0), (660.0, 220.0), (550.0, 330.0), (810.0, 50.0)]),
         "uni0646": (720, [(102.9, 218.5), (506.6, -173.3), (213.4, -173.3), (355.0, 370.9), (617.3, 90.7), (102.9, -49.6), (617.3, 229.5), (360.0, -210.0), (617.3, -48.1), (102.9, 84.4)]),
         "uni06A9.medi": (539, kaf_medi_body),
-        "uni06AF.medi": (539, kaf_medi_body + [(100.0, 610.0), (222.7, 686.0), (350.0, 760.0)]),
+        "uni06AF.medi": (539, kaf_medi_body + [(100.0, 600.0), (200.0, 700.0), (410.0, 690.0)]),
+        "uni0642": (
+            769,
+            [(450.0, 550.0), (100.0, 50.0), (100.0, -100.0), (420.0, 70.0), (700.0, -100.0), (550.0, -200.0), (250.0, -200.0), (400.0, -200.0), (550.0, 50.0), (400.0, 200.0), (480.0, 320.0), (700.0, 200.0), (600.0, 320.0), (600.0, 550.0), (100.0, 200.0), (700.0, 50.0)],
+        ),
+        "uni0642.fina": (
+            888,
+            [(450.0, 550.0), (100.0, 50.0), (100.0, -100.0), (420.0, 70.0), (700.0, -100.0), (550.0, -200.0), (250.0, -200.0), (400.0, -200.0), (550.0, 50.0), (400.0, 200.0), (480.0, 320.0), (700.0, 200.0), (600.0, 320.0), (600.0, 550.0), (100.0, 200.0), (700.0, 50.0), (818.8, 50.0)],
+        ),
+        "uni0644_uni0627": (
+            628,
+            [(150.0, 50.0), (300.0, 50.0), (450.0, 50.0), (90.0, 590.0), (150.0, 460.0), (210.0, 330.0), (270.0, 200.0), (500.0, 630.0), (500.0, 490.0), (500.0, 350.0), (450.0, 200.0)],
+        ),
+        "uni0644_uni0627.fina": (
+            660,
+            [(150.0, 50.0), (300.0, 50.0), (450.0, 50.0), (90.0, 590.0), (150.0, 460.0), (210.0, 330.0), (270.0, 200.0), (500.0, 630.0), (500.0, 490.0), (500.0, 350.0), (450.0, 200.0), (590.8, 50.0)],
+        ),
         "uni0644.medi": (
             415,
             [(207.6, 631.6), (207.6, 486.2), (207.6, 340.8), (207.6, 195.4), (207.6, 50.0), (69.2, 50.0), (346.0, 50.0)],
@@ -760,7 +776,7 @@ def build_all_glyphs_from_complete_manifest() -> Tuple[Dict[str, Tuple[int, List
         ),
         "uni06CC": (
             802,
-            [(558.1, 356.2), (103.8, 229.1), (696.8, 76.1), (450.0, 270.0), (102.9, 90.6), (320.0, -210.0), (571.5, 77.1), (696.8, -47.2), (450.0, -210.0), (102.9, -48.9), (182.4, -172.6), (586.9, -172.6), (697.9, 357.2), (450.0, 130.0)],
+            [(558.1, 356.2), (103.8, 229.1), (450.0, 270.0), (102.9, 90.6), (320.0, -210.0), (620.0, 70.0), (680.0, -50.0), (450.0, -210.0), (102.9, -48.9), (182.4, -172.6), (586.9, -172.6), (697.9, 357.2), (490.0, 130.0)],
         ),
         "uni06CC.fina": (
             712,
@@ -1632,31 +1648,40 @@ def write_self_contained_test_html(
     width: 100%; max-width: 720px; height: 420px; display: block; margin: 0 auto;
     background: #111115; border-radius: 12px; cursor: crosshair; user-select: none;
   }}
-  /* Airport FIDS Flight Board */
-  .fids-board {{
-    background: #17181c; color: #f2f3f5; border: 2px solid #2e3038;
-    border-radius: 22px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  /* Airport LED Dot-Matrix FIDS Flight Board */
+  .fids-chassis {{
+    background: #1a1b1e; padding: 18px 22px 22px; border-radius: 20px;
+    border: 1px solid #32343a; box-shadow: 0 24px 60px rgba(0,0,0,0.55);
   }}
-  .fids-top {{
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
-    padding: 22px 26px; background: #1e2026; border-bottom: 2px solid #2e3038;
+  .fids-hdr-row {{
+    display: grid; grid-template-columns: 110px 1.6fr 95px 1.35fr; gap: 16px;
+    padding: 0 18px 10px; font-size: 16px; color: #f6b819; letter-spacing: 0.4px;
+    direction: ltr; text-align: left;
   }}
-  .fids-badge {{
-    display: flex; align-items: center; gap: 14px;
+  .fids-screen {{
+    background-color: #111214;
+    background-image: radial-gradient(rgba(255,255,255,0.065) 1.8px, transparent 2px);
+    background-size: 7px 7px;
+    border: 2px solid #5c5f68; border-radius: 14px; padding: 12px 18px;
+    display: flex; flex-direction: column; gap: 6px;
   }}
-  .fids-icon {{
-    width: 58px; height: 58px; border-radius: 14px; background: #f2c029; color: #17181c;
-    display: flex; align-items: center; justify-content: center; font-size: 32px;
+  .fids-row {{
+    display: grid; grid-template-columns: 110px 1.6fr 95px 1.35fr; gap: 16px;
+    align-items: center; min-height: 44px; font-size: 27px; line-height: 1.25;
+    direction: ltr; text-align: left;
   }}
-  .fids-table {{
-    width: 100%; border-collapse: collapse; font-size: 25px;
+  .fids-cell-bi {{
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
   }}
-  .fids-table th {{
-    background: #333640; color: #f2c029; font-weight: 500; padding: 12px 18px;
-    text-align: center; border-bottom: 2px solid #24262d;
-  }}
-  .fids-table td {{
-    padding: 11px 18px; text-align: center; border-bottom: 1px solid #262830;
+  .fids-fa {{ font-size: 25px; direction: rtl; }}
+  .led-white {{ color: #f4f5f7; text-shadow: 0 0 10px rgba(255,255,255,0.28); }}
+  .led-amber {{ color: #f6b41a; text-shadow: 0 0 10px rgba(246,180,26,0.34); }}
+  .led-green {{ color: #7be01c; text-shadow: 0 0 12px rgba(123,224,28,0.42); }}
+  .led-red {{ color: #f02b24; text-shadow: 0 0 12px rgba(240,43,36,0.45); }}
+  .led-dim {{ color: rgba(255,255,255,0.72); }}
+  @media (max-width: 820px) {{
+    .fids-hdr-row, .fids-row {{ grid-template-columns: 82px 1.3fr 72px 1.2fr; font-size: 18px; gap: 10px; }}
+    .fids-fa {{ font-size: 17px; }}
   }}
   .fids-table tr:nth-child(even) td {{ background: #1b1c21; }}
   .fids-table tr:nth-child(odd) td {{ background: #15161a; }}
@@ -1984,52 +2009,57 @@ NOQTE TYPEFACE // فونت دوزبانه فارسی و انگلیسی
     </div>
   </div>
 
-  <!-- 10. AIRPORT FIDS FLIGHT INFORMATION DISPLAY BOARD -->
+  <!-- 10. AIRPORT LED DOT-MATRIX FIDS FLIGHT INFORMATION DISPLAY BOARD -->
   <div class="card" id="flightBoardSec">
-    <div class="label"><span>10 // AIRPORT FLIGHT INFORMATION DISPLAY BOARD (FIDS)</span><span>تابلوی اطلاعات پرواز فرودگاه با فونت «نقطه» (دوزبانه)</span></div>
-    <div class="fids-board ndot font-target">
-      <div class="fids-top">
-        <div class="fids-badge">
-          <div class="fids-icon">✈</div>
-          <div>
-            <div style="font-size:34px; font-weight:700; color:#f2c029;">پروازهای خروجی و ورودی</div>
-            <div style="font-size:20px; color:#9da2b0; direction:ltr; text-align:right;">DEPARTURES &amp; ARRIVALS // NOQTE FIDS</div>
-          </div>
-        </div>
-        <div style="text-align:left;">
-          <div style="font-size:32px; font-weight:700;">تابلوی اطلاعات پروازها</div>
-          <div style="font-size:26px; color:#f2c029; direction:ltr;">۰۸:۳۰</div>
-        </div>
+    <div class="label"><span>10 // AIRPORT LED MATRIX DEPARTURES BOARD (FIDS)</span><span>تابلوی LED اطلاعات پرواز فرودگاه با فونت «نقطه» (فارسی + انگلیسی)</span></div>
+    <div class="fids-chassis ndot font-target">
+      <div class="fids-hdr-row">
+        <div>time <span style="font-size:14px;">زمان</span></div>
+        <div>to <span style="font-size:14px;">مقصد</span></div>
+        <div>gate <span style="font-size:14px;">گیت</span></div>
+        <div>info <span style="font-size:14px;">وضعیت</span></div>
       </div>
-      <table class="fids-table">
-        <thead>
-          <tr>
-            <th>شماره پرواز</th>
-            <th>نوع</th>
-            <th>مقصد / مبدأ</th>
-            <th>ساعت</th>
-            <th>وضعیت</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td class="fids-code">IR721</td><td>ورودی</td><td>پاریس</td><td class="fids-time">۰۸:۴۵</td><td class="st-ok">نشست</td></tr>
-          <tr><td class="fids-code">TK873</td><td>خروجی</td><td>لندن</td><td class="fids-time">۰۹:۱۵</td><td class="st-warn">آخرین فراخوان</td></tr>
-          <tr><td class="fids-code">QR490</td><td>ورودی</td><td>توکیو</td><td class="fids-time">۱۰:۳۰</td><td class="st-ok">به‌موقع</td></tr>
-          <tr><td class="fids-code">LH600</td><td>خروجی</td><td>برلین</td><td class="fids-time">۱۱:۰۰</td><td class="st-ok">سوار شدن</td></tr>
-          <tr><td class="fids-code">EK971</td><td>ورودی</td><td>رم</td><td class="fids-time">۱۱:۴۵</td><td class="st-delay">تأخیر</td></tr>
-          <tr><td class="fids-code">MS701</td><td>ورودی</td><td>قاهره</td><td class="fids-time">۱۲:۱۵</td><td class="st-ok">به‌موقع</td></tr>
-          <tr><td class="fids-code">WY420</td><td>ورودی</td><td>مسقط</td><td class="fids-time">۱۳:۰۰</td><td class="st-ok">به‌موقع</td></tr>
-          <tr><td class="fids-code">GF211</td><td>خروجی</td><td>منامه</td><td class="fids-time">۱۳:۳۰</td><td class="st-ok">پذیرش مسافر</td></tr>
-          <tr><td class="fids-code">SU512</td><td>خروجی</td><td>مسکو</td><td class="fids-time">۱۴:۱۰</td><td class="st-warn">در حال پرواز</td></tr>
-          <tr><td class="fids-code">RJ501</td><td>خروجی</td><td>امان</td><td class="fids-time">۱۴:۴۵</td><td class="st-ok">به‌موقع</td></tr>
-          <tr><td class="fids-code">KU501</td><td>ورودی</td><td>کویت</td><td class="fids-time">۱۵:۲۰</td><td class="st-ok">به‌موقع</td></tr>
-          <tr><td class="fids-code">EY341</td><td>خروجی</td><td>ابوظبی</td><td class="fids-time">۱۵:۵۰</td><td class="st-ok">به‌موقع</td></tr>
-          <tr><td class="fids-code">PK751</td><td>ورودی</td><td>اسلام‌آباد</td><td class="fids-time">۱۶:۳۰</td><td class="st-ok">نشست</td></tr>
-          <tr><td class="fids-code">CA945</td><td>خروجی</td><td>پکن</td><td class="fids-time">۱۷:۱۵</td><td class="st-ok">به‌موقع</td></tr>
-          <tr><td class="fids-code">AF332</td><td>خروجی</td><td>پاریس</td><td class="fids-time">۱۸:۰۰</td><td class="st-ok">به‌موقع</td></tr>
-          <tr><td class="fids-code">BA153</td><td>ورودی</td><td>لندن</td><td class="fids-time">۱۸:۴۵</td><td class="st-warn">در حال پرواز</td></tr>
-        </tbody>
-      </table>
+      <div class="fids-screen">
+        <div class="fids-row">
+          <div class="led-white">08:52</div>
+          <div class="led-amber fids-cell-bi"><span>TORONTO</span><span class="fids-fa">تورنتو</span></div>
+          <div class="led-white">C12</div>
+          <div class="led-green fids-cell-bi"><span>BOARDING</span><span class="fids-fa">سوار شدن</span></div>
+        </div>
+        <div class="fids-row">
+          <div class="led-white">09:05</div>
+          <div class="led-amber fids-cell-bi"><span>LONDON</span><span class="fids-fa">لندن</span></div>
+          <div class="led-white">A10</div>
+          <div class="led-amber fids-cell-bi"><span>GATE OPEN</span><span class="fids-fa">گیت باز</span></div>
+        </div>
+        <div class="fids-row">
+          <div class="led-white">10:20</div>
+          <div class="led-amber fids-cell-bi"><span>NEW YORK</span><span class="fids-fa">نیویورک</span></div>
+          <div class="led-white">B09</div>
+          <div class="led-amber fids-cell-bi"><span>DELAYED</span><span class="fids-fa">تأخیر</span></div>
+        </div>
+        <div class="fids-row">
+          <div class="led-white">10:28</div>
+          <div class="led-amber fids-cell-bi"><span>TEHRAN</span><span class="fids-fa">تهران</span></div>
+          <div class="led-white">C42</div>
+          <div class="led-red fids-cell-bi"><span>CANCELED</span><span class="fids-fa">لغو شده</span></div>
+        </div>
+        <div class="fids-row">
+          <div class="led-white">11:02</div>
+          <div class="led-amber fids-cell-bi"><span>DUBAI</span><span class="fids-fa">دبی</span></div>
+          <div class="led-white">A30</div>
+          <div class="led-amber fids-cell-bi"><span>ON TIME</span><span class="fids-fa">به‌موقع</span></div>
+        </div>
+        <div class="fids-row">
+          <div class="led-white">11:25</div>
+          <div class="led-amber fids-cell-bi"><span>ROME</span><span class="fids-fa">رم</span></div>
+          <div class="led-white">B19</div>
+          <div class="led-amber fids-cell-bi"><span>ON TIME</span><span class="fids-fa">به‌موقع</span></div>
+        </div>
+        <div class="fids-row"><div class="led-dim" style="padding-left:28px;">:</div><div></div><div></div><div></div></div>
+        <div class="fids-row"><div class="led-dim" style="padding-left:28px;">:</div><div></div><div></div><div></div></div>
+        <div class="fids-row"><div class="led-dim" style="padding-left:28px;">:</div><div></div><div></div><div></div></div>
+      </div>
     </div>
   </div>
 
