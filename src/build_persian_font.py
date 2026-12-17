@@ -920,6 +920,50 @@ def build_all_glyphs_from_complete_manifest() -> Tuple[Dict[str, Tuple[int, List
     return glyphs, cmap, manifest
 
 
+def build_persian_glyphs_v2(v1_glyphs: Dict[str, Tuple[int, List[Point]]]) -> Dict[str, Tuple[int, List[Point]]]:
+    """
+    Create Noqte v2 glyph set:
+      1. User's SVG-standardized Persian/Arabic numerals (۰-۹) & degree (°) matched to 7-dot cap height (y=50..650).
+      2. Persian letters harmonized onto the 50-UPM geometric dot grid (keeping join_y=50 exact & 0.5x accents intact).
+    """
+    v2_numerals = {
+        "uni06F0": (477, [(376.9, 246.2), (376.9, 145.6), (100.0, 249.5), (189.0, 56.6), (189.0, 338.5), (289.6, 56.6), (289.6, 338.5), (100.0, 150.0)]),
+        "uni06F1": (240, [(120.0, 650.0), (120.0, 550.0), (120.0, 450.0), (120.0, 350.0), (120.0, 250.0), (120.0, 150.0), (120.0, 50.0)]),
+        "uni06F2": (500, [(400.0, 546.2), (400.0, 650.0), (400.0, 445.6), (100.0, 549.5), (100.0, 648.4), (200.5, 345.1), (301.1, 345.1), (100.0, 450.0), (100.0, 350.0), (100.0, 250.0), (100.0, 150.0), (100.0, 50.0)]),
+        "uni06F3": (602, [(502.2, 546.2), (502.2, 650.0), (296.2, 546.2), (296.2, 650.0), (502.2, 445.6), (296.2, 445.6), (100.0, 549.5), (100.0, 648.4), (200.5, 345.1), (301.1, 345.1), (401.6, 345.1), (100.0, 450.0), (100.0, 350.0), (100.0, 250.0), (100.0, 150.0), (100.0, 50.0)]),
+        "uni06F4": (606, [(406.9, 650.0), (307.7, 446.9), (307.7, 546.2), (307.7, 347.7), (406.9, 350.0), (506.2, 350.0), (506.2, 650.0), (100.0, 549.5), (100.0, 648.4), (200.5, 345.1), (100.0, 450.0), (100.0, 350.0), (100.0, 250.0), (100.0, 150.0), (100.0, 50.0)]),
+        "uni06F5": (696, [(296.2, 41.8), (404.1, 650.0), (342.3, 142.3), (342.3, 246.2), (100.0, 143.1), (100.0, 345.9), (100.0, 244.5), (100.0, 447.3), (201.4, 548.6), (302.7, 650.0), (189.8, 41.8), (400.0, 41.8), (596.2, 143.1), (596.2, 345.9), (596.2, 244.5), (596.2, 447.3), (494.8, 548.6), (506.3, 41.8)]),
+        "uni06F6": (595, [(495.4, 436.2), (404.6, 334.6), (201.5, 141.5), (100.0, 40.8), (303.1, 243.8), (210.8, 638.5), (111.5, 435.4), (111.5, 534.6), (210.8, 338.5), (310.0, 638.5)]),
+        "uni06F7": (569, [(469.2, 650.0), (100.0, 650.0), (469.2, 550.0), (100.0, 550.0), (469.2, 450.0), (100.0, 450.0), (469.2, 350.0), (100.0, 350.0), (388.5, 250.0), (180.8, 250.0), (388.5, 150.0), (180.8, 150.0), (330.8, 50.0), (238.5, 50.0)]),
+        "uni06F8": (569, [(469.2, 50.0), (100.0, 50.0), (469.2, 150.0), (100.0, 150.0), (469.2, 250.0), (100.0, 250.0), (469.2, 350.0), (100.0, 350.0), (388.5, 450.0), (180.8, 450.0), (388.5, 550.0), (180.8, 550.0), (330.8, 650.0), (238.5, 650.0)]),
+        "uni06F9": (500, [(400.0, 546.2), (400.0, 445.6), (100.0, 549.5), (200.5, 345.1), (200.5, 650.0), (301.1, 345.1), (301.1, 650.0), (100.0, 450.0), (400.0, 350.0), (400.0, 250.0), (400.0, 150.0), (400.0, 50.0)]),
+        "degree": (362, [(261.5, 546.2), (100.0, 546.2), (180.8, 626.9), (180.8, 465.4)]),
+    }
+    skip_snap = {".notdef", "space", "bullet", "uni066A", "uni066B", "uni066C"} | HARAKAT_GLYPHS
+    v2: Dict[str, Tuple[int, List[Point]]] = {}
+    for gn, (adv, pts) in v1_glyphs.items():
+        if gn in v2_numerals:
+            v2[gn] = v2_numerals[gn]
+            continue
+        if gn in skip_snap or not pts:
+            v2[gn] = (adv, list(pts))
+            continue
+        tail_half = HALF_DOT_TAIL_COUNT.get(gn, 0)
+        half_start = len(pts) - tail_half if tail_half else len(pts)
+        body_pts = pts[:half_start]
+        tail_pts = pts[half_start:]
+        snapped: List[Point] = []
+        for x, y in body_pts:
+            # Preserve exact joining baseline endpoints, snap interior geometry to clean 50-UPM grid
+            is_join_edge = (abs(y - 50.0) < 12.0) and (x <= 85.0 or x >= adv - 85.0)
+            ny = 50.0 if abs(y - 50.0) < 12.0 else round(y / 50.0) * 50.0
+            nx = round(x, 1) if is_join_edge else round(x / 50.0) * 50.0
+            if not any(math.hypot(nx - sx, ny - sy) < 82.0 for sx, sy in snapped):
+                snapped.append((nx, ny))
+        v2[gn] = (adv, snapped + list(tail_pts))
+    return v2
+
+
 HARAKAT_GLYPHS = {
     "uni064E", "uni064B", "uni0650", "uni064D", "uni064F", "uni064C",
     "uni0651", "uni0652", "uni0653", "uni0654", "uni0655", "uni0670",
@@ -1343,12 +1387,24 @@ def build_variable_ttf(
     print(f"Compiled 3-Axis Variable Font: {out_vf_path} + {os.path.basename(w2)} ({len(glyph_order)} glyphs, wght=100..900, ROND=0..100, wdth=75..115, GSUB={'GSUB' in vf}, GPOS={'GPOS' in vf}, HVAR={'HVAR' in vf})")
 
 
-def write_self_contained_test_html(vf_ttf_path: str, out_html_path: str, glyphs: Dict[str, Tuple[int, List[Point]]]):
+def write_self_contained_test_html(
+    vf_ttf_path: str,
+    vf2_ttf_path: str,
+    out_html_path: str,
+    glyphs: Dict[str, Tuple[int, List[Point]]],
+    glyphs_v2: Dict[str, Tuple[int, List[Point]]],
+):
     with open(vf_ttf_path, "rb") as f:
         b_vf = base64.b64encode(f.read()).decode("ascii")
+    with open(vf2_ttf_path, "rb") as f:
+        b_vf2 = base64.b64encode(f.read()).decode("ascii")
 
     glyphs_json = json.dumps(
         {gn: {"adv": adv, "pts": [[round(x, 1), round(y, 1)] for x, y in pts]} for gn, (adv, pts) in glyphs.items()},
+        ensure_ascii=False,
+    )
+    glyphs_v2_json = json.dumps(
+        {gn: {"adv": adv, "pts": [[round(x, 1), round(y, 1)] for x, y in pts]} for gn, (adv, pts) in glyphs_v2.items()},
         ensure_ascii=False,
     )
 
@@ -1357,7 +1413,7 @@ def write_self_contained_test_html(vf_ttf_path: str, out_html_path: str, glyphs:
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Noqte (نقطه) — Bilingual Persian &amp; English Variable Dot-Matrix Typeface</title>
+<title>Noqte (نقطه) — Bilingual Persian &amp; English Variable Dot-Matrix Typeface (v1 &amp; v2)</title>
 <style>
   @font-face {{
     font-family: 'NoqteVF';
@@ -1367,9 +1423,18 @@ def write_self_contained_test_html(vf_ttf_path: str, out_html_path: str, glyphs:
     font-stretch: 75% 115%;
     font-style: normal;
   }}
+  @font-face {{
+    font-family: 'Noqte2VF';
+    src: url('data:font/ttf;base64,{b_vf2}') format('truetype-variations'),
+         url('data:font/ttf;base64,{b_vf2}') format('truetype');
+    font-weight: 100 900;
+    font-stretch: 75% 115%;
+    font-style: normal;
+  }}
   :root {{
     --bg: #0f0f12; --surface: #19191e; --surface2: #222229;
     --border: #2f2f38; --text: #f4f4f6; --muted: #9a9aa8; --accent: #d71921;
+    --active-font: 'Noqte2VF';
   }}
   body.light-theme {{
     --bg: #f1f1ed; --surface: #ffffff; --surface2: #f7f7f4;
@@ -1410,7 +1475,7 @@ def write_self_contained_test_html(vf_ttf_path: str, out_html_path: str, glyphs:
     display: flex; justify-content: space-between; align-items: center;
   }}
   .ndot {{
-    font-family: 'NoqteVF', sans-serif;
+    font-family: var(--active-font, 'Noqte2VF'), sans-serif;
     font-kerning: normal;
     font-feature-settings: "kern" 1;
   }}
@@ -1589,6 +1654,10 @@ def write_self_contained_test_html(vf_ttf_path: str, out_html_path: str, glyphs:
 <body>
 <div class="wrap">
   <div class="toolbar">
+    <div style="display:flex; gap:4px; padding:3px; background:var(--bg); border:1px solid var(--border); border-radius:99px;">
+      <button class="btn" id="verV1" onclick="setVariant('v1')" style="border:none; padding:6px 13px;">نسخه ۱ (Noqte v1)</button>
+      <button class="btn active" id="verV2" onclick="setVariant('v2')" style="border:none; padding:6px 13px;">نسخه ۲ (Noqte v2)</button>
+    </div>
     <button class="btn" id="w100" onclick="setWeight(100)">100</button>
     <button class="btn" id="w300" onclick="setWeight(300)">300</button>
     <button class="btn active" id="w400" onclick="setWeight(400)">400</button>
@@ -2043,13 +2112,31 @@ NOQTE TYPEFACE // فونت دوزبانه فارسی و انگلیسی
   function toggleTheme() {{
     document.body.classList.toggle('light-theme');
   }}
+  let curVer = 'v2';
+  function setVariant(v) {{
+    curVer = (v === 'v1') ? 'v1' : 'v2';
+    document.documentElement.style.setProperty('--active-font', curVer === 'v1' ? "'NoqteVF'" : "'Noqte2VF'");
+    const b1 = document.getElementById('verV1');
+    const b2 = document.getElementById('verV2');
+    if (b1) b1.classList.toggle('active', curVer === 'v1');
+    if (b2) b2.classList.toggle('active', curVer === 'v2');
+    if (typeof GE_BY_VER !== 'undefined' && GE_BY_VER[curVer]) {{
+      Object.keys(GE_ORIG).forEach(k => delete GE_ORIG[k]);
+      Object.assign(GE_ORIG, GE_BY_VER[curVer]);
+      Object.keys(GE_DATA).forEach(k => delete GE_DATA[k]);
+      Object.assign(GE_DATA, JSON.parse(JSON.stringify(GE_ORIG)));
+      if (typeof renderGE === 'function') renderGE();
+    }}
+  }}
   document.fonts.ready.then(() => {{
-    document.getElementById('st').textContent = '3-AXIS VF (wght + ROND + wdth) OK ✓';
+    document.getElementById('st').textContent = '3-AXIS VF (v1 + v2) OK ✓';
+    setVariant(curVer);
     applyVF();
   }});
 
   // === BUILT-IN INTERACTIVE GLYPH EDITOR ===
-  const GE_ORIG = {glyphs_json};
+  const GE_BY_VER = {{ v1: {glyphs_json}, v2: {glyphs_v2_json} }};
+  const GE_ORIG = JSON.parse(JSON.stringify(GE_BY_VER.v2));
   const GE_DATA = JSON.parse(JSON.stringify(GE_ORIG));
   const geKeys = Object.keys(GE_DATA).filter(k => GE_DATA[k].pts.length > 0);
   let geCur = geKeys.includes('uni0628.init') ? 'uni0628.init' : geKeys[0];
@@ -2474,7 +2561,8 @@ Mahdi Khodadadi — mahdidesign@gmail.com
 
 if __name__ == "__main__":
     glyphs, cmap_add, manifest = build_all_glyphs_from_complete_manifest()
-    print(f"Loaded & standardized {len(glyphs)} Persian glyphs and {len(cmap_add)} Unicode mappings.")
+    glyphs_v2 = build_persian_glyphs_v2(glyphs)
+    print(f"Loaded & standardized {len(glyphs)} Persian glyphs (v1 & v2) and {len(cmap_add)} Unicode mappings.")
     out_light = os.path.join(DIST_DIR, "Noqte-Light.otf")
     out_reg = os.path.join(DIST_DIR, "Noqte-Regular.otf")
     out_med = os.path.join(DIST_DIR, "Noqte-Medium.otf")
@@ -2485,6 +2573,19 @@ if __name__ == "__main__":
     compile_bilingual_otf(NDOT57_SRC, out_med, "Noqte", glyphs, cmap_add, manifest, dot_radius=53.0, style_name="Medium", weight_class=500, scale_latin_dots=False)
     compile_bilingual_otf(NDOT57_SRC, out_bold, "Noqte", glyphs, cmap_add, manifest, dot_radius=59.0, style_name="Bold", weight_class=700, scale_latin_dots=True)
     build_variable_ttf(NDOT55_SRC, out_vf, "Noqte", glyphs, cmap_add, manifest)
-    write_self_contained_test_html(out_vf, os.path.join(DIST_DIR, "test_font.html"), glyphs)
+
+    out2_light = os.path.join(DIST_DIR, "Noqte2-Light.otf")
+    out2_reg = os.path.join(DIST_DIR, "Noqte2-Regular.otf")
+    out2_med = os.path.join(DIST_DIR, "Noqte2-Medium.otf")
+    out2_bold = os.path.join(DIST_DIR, "Noqte2-Bold.otf")
+    out2_vf = os.path.join(DIST_DIR, "Noqte2-VF.ttf")
+    compile_bilingual_otf(NDOT55_SRC, out2_light, "Noqte2", glyphs_v2, cmap_add, manifest, dot_radius=37.0, style_name="Light", weight_class=300, scale_latin_dots=True)
+    compile_bilingual_otf(NDOT55_SRC, out2_reg, "Noqte2", glyphs_v2, cmap_add, manifest, dot_radius=49.0, style_name="Regular", weight_class=400, scale_latin_dots=False)
+    compile_bilingual_otf(NDOT57_SRC, out2_med, "Noqte2", glyphs_v2, cmap_add, manifest, dot_radius=53.0, style_name="Medium", weight_class=500, scale_latin_dots=False)
+    compile_bilingual_otf(NDOT57_SRC, out2_bold, "Noqte2", glyphs_v2, cmap_add, manifest, dot_radius=59.0, style_name="Bold", weight_class=700, scale_latin_dots=True)
+    build_variable_ttf(NDOT55_SRC, out2_vf, "Noqte2", glyphs_v2, cmap_add, manifest)
+
+    write_self_contained_test_html(out_vf, out2_vf, os.path.join(DIST_DIR, "test_font.html"), glyphs, glyphs_v2)
     write_license_and_readme(DIST_DIR)
     render_rhythm_and_nuqta_proof(out_reg, os.path.join(PREVIEW_DIR, "rhythm_nuqta_proof.png"))
+    render_rhythm_and_nuqta_proof(out2_reg, os.path.join(PREVIEW_DIR, "rhythm_nuqta_proof_v2.png"))
