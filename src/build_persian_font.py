@@ -667,7 +667,7 @@ def build_all_glyphs_from_complete_manifest() -> Tuple[Dict[str, Tuple[int, List
     tah_fina_body = tah_isol_body + [(788.0, 50.0)]
 
     # Custom initial Jeem/Cheh/Hah/Kheh (جـ / چـ / حـ / خـ, adv=782)
-    hah_init_body = [(520.0, 320.0), (240.0, 320.0), (69.2, 50.0), (380.0, 370.0), (206.8, 50.0), (344.5, 50.0), (570.0, 160.0), (650.0, 270.0), (480.0, 60.0)]
+    hah_init_body = [(520.0, 310.0), (250.0, 300.0), (50.0, 50.0), (390.0, 340.0), (180.0, 50.0), (320.0, 50.0), (580.0, 130.0), (650.0, 250.0), (460.0, 50.0)]
     # Custom isolated Jeem/Cheh/Hah/Kheh (ج / چ / ح / خ, adv=670)
     hah_iso_body = [
         (97.6, 344.3), (391.2, -287.2), (390.8, 374.7), (451.5, 236.2), (563.8, 268.6),
@@ -686,6 +686,19 @@ def build_all_glyphs_from_complete_manifest() -> Tuple[Dict[str, Tuple[int, List
         (350.0, 360.0), (110.0, 300.0), (465.7, 309.0), (395.7, 205.1), (371.0, 77.7), (180.0, 200.0),
     ]
 
+    # Custom medial Ayn/Ghayn (ـعـ / ـغـ, adv=651)
+    ayn_medi_body = [
+        (500.9, 265.9), (69.2, 50.0), (331.3, 110.6), (581.4, 50.0),
+        (206.7, 50.0), (437.4, 50.0), (280.0, 350.0), (400.0, 350.0),
+        (240.0, 180.0), (174.6, 267.4), (437.4, 171.7),
+    ]
+    # Custom initial/medial Sad/Dad (صـ / ضـ / ـصـ / ـضـ)
+    sad_init_body = [
+        (211.7, 50.0), (772.3, 310.9), (607.8, 358.9), (369.8, 50.0),
+        (470.0, 290.0), (655.8, 50.0), (772.3, 170.8), (509.2, 50.0),
+        (140.0, 190.0), (370.0, 190.0), (69.2, 50.0),
+    ]
+
     font_overrides = {
         "uni0637": (868, tah_isol_body),
         "uni0637.init": (838, tah_init_body),
@@ -699,16 +712,22 @@ def build_all_glyphs_from_complete_manifest() -> Tuple[Dict[str, Tuple[int, List
         "uni0686": (670, hah_iso_body + [(350.0, -10.0), (480.0, 30.0), (440.0, -110.0)]),
         "uni062D": (670, hah_iso_body),
         "uni062E": (670, hah_iso_body + [(390.0, 620.0)]),
-        "uni062C.init": (782, hah_init_body + [(422.0, -198.5)]),
-        "uni0686.init": (782, hah_init_body + [(350.0, -198.5), (494.0, -198.5), (422.0, -322.0)]),
+        "uni062C.init": (782, hah_init_body + [(400.0, -200.0)]),
+        "uni0686.init": (782, hah_init_body + [(328.0, -200.0), (472.0, -200.0), (400.0, -323.0)]),
         "uni062D.init": (782, hah_init_body),
-        "uni062E.init": (782, hah_init_body + [(400.0, 615.0)]),
+        "uni062E.init": (782, hah_init_body + [(390.0, 560.0)]),
         "uni0631": (288, reh_body_iso),
         "uni0631.fina": (389, reh_body_fina),
         "uni0632": (288, reh_body_iso + [(138.7, 477.0)]),
         "uni0632.fina": (389, reh_body_fina + [(138.7, 477.0)]),
         "uni0698": (288, reh_body_iso + [(88.0, 450.0), (190.0, 450.0), (139.0, 538.0)]),
         "uni0698.fina": (389, reh_body_fina + [(88.0, 450.0), (190.0, 450.0), (139.0, 538.0)]),
+        "uni0639.medi": (651, ayn_medi_body),
+        "uni063A.medi": (651, ayn_medi_body + [(334.0, 586.2)]),
+        "uni0635.init": (875, sad_init_body),
+        "uni0636.init": (875, sad_init_body + [(595.2, 607.6)]),
+        "uni0635.medi": (988, sad_init_body + [(919.2, 50.0)]),
+        "uni0636.medi": (988, sad_init_body + [(919.2, 50.0), (595.2, 607.6)]),
         "uni0639.fina": (697, ayn_fina_body),
         "uni063A.fina": (697, ayn_fina_body + [(285.0, 580.0)]),
         "uni0641": (906, [(677.2, 50.0), (750.0, 450.0), (620.0, 450.0), (820.0, 190.0), (387.9, 50.0), (102.9, 172.7), (102.9, 311.4), (810.0, 320.0), (670.0, 700.0), (242.6, 50.0), (541.2, 50.0), (660.0, 220.0), (550.0, 330.0), (810.0, 50.0)]),
@@ -939,7 +958,10 @@ def build_persian_glyphs_v2(v1_glyphs: Dict[str, Tuple[int, List[Point]]]) -> Di
         "uni06F9": (500, [(400.0, 546.2), (400.0, 445.6), (100.0, 549.5), (200.5, 345.1), (200.5, 650.0), (301.1, 345.1), (301.1, 650.0), (100.0, 450.0), (400.0, 350.0), (400.0, 250.0), (400.0, 150.0), (400.0, 50.0)]),
         "degree": (362, [(261.5, 546.2), (100.0, 546.2), (180.8, 626.9), (180.8, 465.4)]),
     }
-    skip_snap = {".notdef", "space", "bullet", "uni066A", "uni066B", "uni066C"} | HARAKAT_GLYPHS
+    skip_snap = {
+        ".notdef", "space", "bullet", "uni066A", "uni066B", "uni066C",
+        "uni062C.init", "uni062D.init", "uni062E.init", "uni0686.init",
+    } | HARAKAT_GLYPHS
     v2: Dict[str, Tuple[int, List[Point]]] = {}
     for gn, (adv, pts) in v1_glyphs.items():
         if gn in v2_numerals:
